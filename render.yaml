@@ -1,7 +1,7 @@
 services:
   # 1. Backend Web Service (Spring Boot 3 + H2 Database)
   - type: web
-    name: vibeguard-backend
+    name: vibegaurd
     env: docker
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
@@ -22,7 +22,7 @@ services:
     routes:
       - type: rewrite
         source: /api/*
-        destination: https://vibeguard-backend.onrender.com/api/*
+        destination: https://vibegaurd.onrender.com/api/*
       - type: rewrite
         source: /*
         destination: /index.html
