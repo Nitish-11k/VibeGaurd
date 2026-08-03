@@ -1,0 +1,28 @@
+services:
+  # 1. Backend Web Service (Spring Boot 3 + H2 Database)
+  - type: web
+    name: vibeguard-backend
+    env: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    region: singapore
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: default
+      - key: ANTHROPIC_API_KEY
+        sync: false # Set in Render Dashboard settings
+
+  # 2. Frontend Static Site (React + Vite + Tailwind)
+  - type: static
+    name: vibeguard-frontend
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: ./frontend/dist
+    plan: free
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://vibeguard-backend.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html
